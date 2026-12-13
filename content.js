@@ -37,13 +37,13 @@ profile:{
     en:'Student at École Polytechnique, Paris, France<br>Mathematics, Computer Science & Finance'},
   bio:{
     fr:[
-     'Bienvenue sur ma page personnelle.<br>Étudiant en école d’ingénieur, je suis particulièrement passionné de mathématiques, d’informatique et de finance. Mes centres d’intérêt scientifiques sont plus précisément l’algèbre et l’arithmétique, l’algorithmique et le trading à haute fréquence. De manière tout à fait personnelle, je m’intéresse à la psychologie, aux actualités technologiques et, peut-être par nostalgie, je suis également fasciné par l’histoire des dinosaures.',
-     'Ce site rassemble les [projets](#/projets) que je construis, mes travaux de [recherche](#/recherche), et un [blog](#/blog) où j’essaye de rendre clairs des sujets peu traités mais tout à fait passionnants.',
-     'Vous trouverez mon parcours et mon contact sur ce site. Je suis joignable à tout moment.'],
+     'Bonjour, je suis étudiant à l’École Polytechnique, passionné par le machine learning, la vision par ordinateur et les mathématiques. Si vous souhaitez collaborer sur un projet, n’hésitez pas à [me contacter](mailto:antoine.theobald-rosa@polytechnique.edu).',
+     'J’ai participé à ICAIC (Olympiades Internationales d’IA) et à plusieurs hackathons. Je gère aussi l’infrastructure web de plusieurs services de mon école.',
+     'Ce site rassemble les [projets](#/projets) que je construis, mes travaux de [recherche](#/recherche), et un [blog](#/blog) où j’écris sur des sujets qui m’intéressent.'],
     en:[
-     'Welcome to my personal page.<br>I study at École Polytechnique and enjoy mathematics, computer science and finance. I’m especially interested in algebra, number theory, algorithms and high-frequency trading. Outside my studies, I read about psychology, technology and dinosaurs.',
-     'Here you’ll find the [projects](#/projets) I build, my [research](#/recherche), and a [blog](#/blog) about topics I find interesting.',
-     'You can also find my background and contact details here. Feel free to get in touch.']},
+     'Hello, I’m a student at École Polytechnique, passionate about deep learning, computer vision and mathematics. If you want to collaborate on a project, feel free to [reach me](mailto:antoine.theobald-rosa@polytechnique.edu).',
+     'I took part in ICAIC (International AI Olympiad) and several hackathons. I also manage the web infrastructure of several services at my school.',
+     'This site gathers the [projects](#/projets) I build, my [research](#/recherche), and a [blog](#/blog) where I write about topics I find interesting.']},
   formation:[
     {y:'2025—2029',
     fr:{t:'École Polytechnique',s:'Cycle ingénieur polytechnicien<br>Mathématiques, Informatique, Physique & Économie'},
@@ -61,8 +61,25 @@ profile:{
     fr:{t:'Lycée Fabert (Metz)',s:'Mathématiques, Physique, Informatique<br>Baccalauréat Mention Très Bien'},
     en:{t:'Lycée Fabert (Metz)',s:'Mathematics, Physics, Computer Science<br>French Baccalaureate with highest honors (Très Bien)'}}
       ],
-  skills:['Python', 'C', 'C++','OCaml','Java','SQL','NumPy / SciPy','LaTeX','Git / GitHub',
-          {fr:'Data Science',en:'Data Science'}, {fr:'IA',en:'AI'}, {fr:'Algorithmique',en:'Algorithms'},{fr:'Informatique Graphique',en:'Computer Graphics'}],
+  /* Compétences rangées par thème : chaque groupe a sa couleur (t1…t4). */
+  skills:[
+    {cat:{fr:'Langages',en:'Languages'}, items:['Python','C','C++','OCaml','Java','SQL']},
+    {cat:{fr:'Outils',en:'Tools'}, items:['NumPy / SciPy','LaTeX','Git / GitHub']},
+    {cat:{fr:'Domaines',en:'Fields'}, items:[{fr:'Data Science',en:'Data Science'},{fr:'IA',en:'AI'},
+      {fr:'Algorithmique',en:'Algorithms'},{fr:'Informatique Graphique',en:'Computer Graphics'}]}
+  ],
+  /* Connexions du réseau de neurones de l'accueil : [skill, skill, poids entre 0 et 1].
+     Libellés français. Seulement entre couches voisines : langage → outil, outil → domaine. */
+  skillLinks:[
+    ['Python','NumPy / SciPy',1], ['Python','Git / GitHub',.5],
+    ['C','NumPy / SciPy',.6], ['C','Git / GitHub',.4],
+    ['C++','Git / GitHub',.5], ['C++','NumPy / SciPy',.3],
+    ['OCaml','Git / GitHub',.4], ['Java','Git / GitHub',.45],
+    ['SQL','NumPy / SciPy',.6],
+    ['NumPy / SciPy','Data Science',1], ['NumPy / SciPy','IA',1], ['NumPy / SciPy','Informatique Graphique',.6],
+    ['LaTeX','Algorithmique',.5], ['LaTeX','IA',.35],
+    ['Git / GitHub','Algorithmique',.6], ['Git / GitHub','Informatique Graphique',.5], ['Git / GitHub','IA',.4], ['Git / GitHub','Data Science',.35]
+  ],
   /* Jalons affichés dans « actualités » sur l'accueil (date AAAA, AAAA-MM ou AAAA-MM-JJ). */
   news:[
     {date:'2025', text:{fr:'Admis 18e au concours de l’École Polytechnique',

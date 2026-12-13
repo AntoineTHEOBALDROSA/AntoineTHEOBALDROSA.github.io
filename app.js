@@ -26,6 +26,7 @@ fr:{
     seeking:'<b>Recherche de stage</b> · 3 mois en machine learning ou finance quantitative, entre juin et septembre 2027. N’hésitez pas à <a href="mailto:{email}">me contacter</a>.',
     news:'actualités',newArticle:'nouvel article :',
     projectsH:'projets',blogH:'blog',eduH:'formation',skillsH:'compétences',
+    nnForward:'▶ forward',nnBack:'◀ backprop',nnDone:'convergé ✓',
     allProjects:'tous les projets',allArticles:'tous les articles',
     eduCols:['Établissement','Années','Détail'],
     top:'↑ Haut de page',theme:['Passer en thème clair','Passer en thème sombre']},
@@ -60,6 +61,7 @@ en:{
     seeking:'<b>Looking for an internship</b> · 3 months in machine learning or quantitative finance, between June and September 2027. Feel free to <a href="mailto:{email}">reach me</a>.',
     news:'news',newArticle:'new post:',
     projectsH:'projects',blogH:'blog',eduH:'education',skillsH:'skills',
+    nnForward:'▶ forward',nnBack:'◀ backprop',nnDone:'converged ✓',
     allProjects:'all projects',allArticles:'all posts',
     eduCols:['School','Years','Details'],
     top:'↑ Back to top',theme:['Switch to light mode','Switch to dark mode']},
@@ -339,8 +341,7 @@ function viewHome(){
     cv && [cv.href, ICON.file, u.cv]
   ].filter(Boolean).map(x => '<a class="pill" href="' + x[0] + '"' + ext(x[0]) + '>' + x[1] + x[2] + '</a>').join('');
 
-  /* Bio : on retire la formule d'accueil, inutile pour un lecteur pressé. */
-  const bio = loc(p.bio).slice(0, 2).map(x => x.replace(/^[^<]*<br>/, ''));
+  const bio = loc(p.bio);
 
   /* Actualités : jalons du profil + derniers articles du blog. */
   const arts = postsSorted();
@@ -380,7 +381,13 @@ function viewHome(){
         return '<tr><td>' + d.t + '</td><td class="muted">' + f.y.replace(/^(\d{4})—\1$/, '$1') + '</td><td>' + d.s + '</td></tr>';
       }).join('') + '</tbody></table></div>') +
 
-    sec(u.skillsH, '<div class="techs">' + p.skills.map(x => '<span class="tech">' + loc(x) + '</span>').join('') + '</div>') +
+    sec(u.skillsH, '<div class="nn" id="nn"><canvas class="nn__cv" aria-hidden="true"></canvas><canvas class="nn__cv" aria-hidden="true"></canvas><div class="nn__layers">' +
+      p.skills.map((g, k) => '<div class="nn__layer skill--' + (k % 4 + 1) + '" aria-label="' + esc(loc(g.cat)) + '"><div class="nn__nodes">' +
+        g.items.map(x => '<button type="button" class="nn__node" data-k="' + esc(typeof x === 'string' ? x : x.fr) + '">' +
+          loc(x) + '<i class="nn__act"></i></button>').join('') + '</div></div>').join('') + '</div>' +
+      '<div class="nn__bar"><span class="nn__stats"></span><span class="nn__btns">' +
+        '<button type="button" data-act="forward">' + u.nnForward + '</button>' +
+        '<button type="button" data-act="back">' + u.nnBack + '</button></span></div></div>') +
   '</div>';
 }
 
@@ -667,6 +674,250 @@ function highlightCode(){
   }
 }
 
+/* ---------- compétences : un petit réseau de neurones ----------
+   Chaque groupe de skills est une couche (langages → outils → domaines), reliée seulement
+   à la couche suivante par les liens de S.profile.skillLinks.
+   Survol : le signal part du neurone. forward : passe avant complète.
+   backprop : une époque d'entraînement ; les poids convergent vers leur vraie valeur.
+   Rendu économe : les fils sont dessinés une fois sur un canvas fixe (redessiné seulement
+   quand un poids ou le survol change) ; un second canvas ne porte que les impulsions, et la
+   boucle d'animation s'arrête dès que plus rien ne bouge. */
+let skillsCleanup = null;
+function mountSkills(){
+  if(skillsCleanup){ skillsCleanup(); skillsCleanup = null; }
+  const box = document.getElementById('nn');
+  if(!box) return;
+  const u = T().home;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [cvW, cvP] = box.querySelectorAll('canvas');
+  const cw = cvW.getContext('2d'), cp = cvP.getContext('2d');
+  const stats = box.querySelector('.nn__stats');
+  const layersEl = [...box.querySelectorAll('.nn__layer')];
+
+  /* Neurones et arêtes (couche n → couche n+1 uniquement). */
+  const layers = layersEl.map((L, l) => [...L.querySelectorAll('.nn__node')].map(el =>
+    ({el, l, key:el.dataset.k, x:0, y:0, hw:0, act:0, shown:-1, out:[], inc:[]})));
+  const nodes = layers.flat();
+  const byKey = {};
+  nodes.forEach(n => byKey[n.key] = n);
+  const hash = str => { let h = 2166136261; for(const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+  const edges = [];
+  for(const [ka, kb, wt] of S.profile.skillLinks || []){
+    let a = byKey[ka], b = byKey[kb];
+    if(!a || !b) continue;
+    if(a.l > b.l) [a, b] = [b, a];
+    if(b.l - a.l !== 1) continue;
+    /* Avant entraînement, poids faibles et brouillés ; la backprop les amène à leur vraie valeur. */
+    const e = {a, b, w0:.08 + hash(ka + kb) * .3, target:wt == null ? 1 : wt, w:0, hot:0};
+    e.w = e.w0; a.out.push(e); b.inc.push(e); edges.push(e);
+  }
+
+  /* Entraînement : époque et loss. */
+  const LOSS0 = .842;
+  let epoch = 0, loss = LOSS0;
+  const progress = () => 1 - loss / LOSS0;
+  function showStats(){
+    stats.innerHTML = 'epoch <b>' + epoch + '</b> · loss <b>' + loss.toFixed(3) + '</b>' +
+      (loss < .02 ? ' · <span class="nn__ok">' + u.nnDone + '</span>' : '');
+  }
+  showStats();
+
+  let colors = [], back = '';
+  function readColors(){
+    colors = layersEl.map(L => getComputedStyle(L).getPropertyValue('--sk').trim() || '#888');
+    back = getComputedStyle(box).getPropertyValue('--bad').trim();
+  }
+
+  /* Géométrie. */
+  let W = 0, H = 0, dpr = 1, wiresDirty = true;
+  function layout(){
+    const r = box.getBoundingClientRect();
+    dpr = Math.min(1.5, devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    for(const [cv, c] of [[cvW, cw], [cvP, cp]]){
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    for(const n of nodes){
+      const q = n.el.getBoundingClientRect();
+      n.x = q.left - r.left + q.width / 2; n.y = q.top - r.top + q.height / 2; n.hw = q.width / 2;
+    }
+    for(const e of edges){
+      const x0 = e.a.x + e.a.hw, x3 = e.b.x - e.b.hw, xm = (x0 + x3) / 2;
+      e.g = [x0, e.a.y, xm, e.a.y, xm, e.b.y, x3, e.b.y];
+    }
+    wiresDirty = true; drawWires();
+  }
+  function at(e, t){
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = e.g, m = 1 - t;
+    return [m*m*m*x0 + 3*m*m*t*x1 + 3*m*t*t*x2 + t*t*t*x3, m*m*m*y0 + 3*m*m*t*y1 + 3*m*t*t*y2 + t*t*t*y3];
+  }
+
+  /* Fils : redessinés seulement quand quelque chose a changé. */
+  let hover = null;
+  function drawWires(){
+    if(!wiresDirty) return;
+    wiresDirty = false;
+    cw.clearRect(0, 0, W, H);
+    for(const e of edges){
+      const [x0, y0, x1, y1, x2, y2, x3, y3] = e.g;
+      cw.beginPath(); cw.moveTo(x0, y0); cw.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+      const grad = cw.createLinearGradient(x0, 0, x3, 0);
+      grad.addColorStop(0, colors[e.a.l]); grad.addColorStop(1, colors[e.b.l]);
+      cw.strokeStyle = grad;
+      cw.globalAlpha = Math.min(1, .14 + .5 * e.w + .5 * e.hot);
+      cw.lineWidth = .6 + 2 * e.w + 1.2 * e.hot;
+      cw.stroke();
+    }
+    cw.globalAlpha = 1;
+  }
+  /* Rapproche poids et surbrillance de leur cible ; dit s'il reste du mouvement. */
+  function settleWires(k){
+    const p = progress();
+    let moving = false;
+    for(const e of edges){
+      const goal = e.w0 + (e.target - e.w0) * p, hot = hover && (e.a === hover || e.b === hover) ? 1 : 0;
+      const dw = goal - e.w, dh = hot - e.hot;
+      if(Math.abs(dw) > .003 || Math.abs(dh) > .01){
+        e.w += dw * k; e.hot += dh * Math.min(1, k * 2.5);
+        moving = wiresDirty = true;
+      } else if(e.w !== goal || e.hot !== hot){
+        e.w = goal; e.hot = hot; wiresDirty = true;
+      }
+    }
+    return moving;
+  }
+
+  /* Impulsions. */
+  let pulses = [], raf = 0, visible = false, last = 0, idleTimer = 0, pulsesDrawn = false;
+  function send(e, dir, strength, then, delay){
+    if(still){ then && then(); return; }
+    pulses.push({e, dir, s:strength, t0:performance.now() + (delay || 0), dur:560 + Math.random() * 140, then});
+    wake();
+  }
+  function fire(n, dir, strength, delay, chain){
+    setTimeout(() => { n.act = Math.max(n.act, strength); wake(); }, still ? 0 : delay || 0);
+    for(const e of dir > 0 ? n.out : n.inc){
+      const s = strength * (.35 + .65 * e.w);
+      if(s < .18) continue;
+      send(e, dir, s, () => {
+        const m = dir > 0 ? e.b : e.a;
+        m.act = Math.min(1, Math.max(m.act, s));
+        if(chain && !m.fired){ m.fired = true; fire(m, dir, Math.min(1, s * 1.25), 0, chain); }
+      }, delay);
+    }
+  }
+  const clearFired = () => nodes.forEach(n => n.fired = false);
+
+  function forwardPass(){
+    clearFired();
+    nodes.filter(n => !n.inc.length).forEach((n, i) => { n.fired = true; fire(n, 1, 1, i * 70 + n.l * 450, true); });
+  }
+  function backprop(){
+    if(loss < .02){ epoch = 0; loss = LOSS0; showStats(); wake(); return; }
+    clearFired();
+    nodes.filter(n => !n.out.length).forEach((n, i) => { n.fired = true; fire(n, -1, 1, i * 70, true); });
+    setTimeout(() => {
+      epoch++;
+      loss = loss < .05 ? loss * .2 : loss * (.42 + Math.random() * .12);
+      if(loss < .02) loss = .004 + Math.random() * .01;
+      showStats(); wake();
+    }, still ? 0 : 900);
+  }
+
+  function frame(now){
+    raf = 0;
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    const wiresMoving = settleWires(still ? 1 : 1 - Math.exp(-dt * 5));
+    drawWires();
+
+    /* Impulsions : on n'efface et ne redessine ce canvas que s'il y a quelque chose dessus. */
+    if(pulses.length || pulsesDrawn){
+      cp.clearRect(0, 0, W, H);
+      pulsesDrawn = false;
+      pulses = pulses.filter(q => {
+        const t = (now - q.t0) / q.dur;
+        if(t < 0) return true;
+        if(t >= 1){ q.then && q.then(); return false; }
+        const tt = q.dir > 0 ? t : 1 - t;
+        cp.fillStyle = q.dir > 0 ? colors[q.e.a.l] : back;
+        for(let k = 2; k >= 0; k--){
+          const [x, y] = at(q.e, Math.max(0, Math.min(1, tt - q.dir * k * .04)));
+          cp.globalAlpha = q.s * (k ? .3 / k : 1);
+          cp.beginPath(); cp.arc(x, y, k ? 2 : 3, 0, 6.283); cp.fill();
+        }
+        pulsesDrawn = true;
+        return true;
+      });
+      cp.globalAlpha = 1;
+    }
+
+    /* Neurones : activation quantifiée (peu de recalculs de style). */
+    let fading = false;
+    const decay = Math.exp(-dt * 2.2);
+    for(const n of nodes){
+      if(n !== hover) n.act = n.act < .04 ? 0 : n.act * decay;
+      if(n.act && n !== hover) fading = true;
+      const a = Math.round(n.act * 20) / 20;
+      if(a !== n.shown){
+        n.shown = a;
+        n.el.style.setProperty('--a', a);
+        n.el.lastChild.textContent = a >= .1 ? a.toFixed(2) : '';
+      }
+    }
+    if(visible && (pulses.length || pulsesDrawn || wiresMoving || fading)) raf = requestAnimationFrame(frame);
+    else last = 0;
+  }
+  function wake(){ if(!raf && visible) raf = requestAnimationFrame(frame); }
+
+  /* Bruit de fond : un signal faible de temps en temps (minuterie, pas de boucle continue). */
+  function idle(){
+    idleTimer = setTimeout(idle, 1100 + Math.random() * 1200);
+    if(still || !visible || hover || document.hidden || pulses.length > 6) return;
+    const e = edges[Math.floor(Math.random() * edges.length)];
+    send(e, 1, .3 + .4 * e.w, () => { e.b.act = Math.max(e.b.act, .2 + .4 * e.w); });
+  }
+
+  function enter(e){
+    const n = nodes.find(n => n.el === e.target.closest('.nn__node'));
+    if(!n || n === hover) return;
+    hover = n; n.act = 1; clearFired();
+    fire(n, 1, .9, 0, false); fire(n, -1, .9, 0, false);
+    wake();
+  }
+  function leave(e){
+    if(hover && !hover.el.contains(e.relatedTarget)){ hover = null; wake(); }
+  }
+  function onClick(e){
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if(act === 'forward') forwardPass();
+    else if(act === 'back') backprop();
+    else {
+      const n = nodes.find(n => n.el === e.target.closest('.nn__node'));
+      if(n){ clearFired(); n.fired = true; fire(n, 1, 1, 0, true); fire(n, -1, 1, 0, true); }
+    }
+    wake();
+  }
+
+  readColors(); layout();
+  const ro = new ResizeObserver(layout); ro.observe(box);
+  const mo = new MutationObserver(() => { readColors(); wiresDirty = true; drawWires(); });
+  mo.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  const io = new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if(visible){ if(!box.dataset.seen){ box.dataset.seen = 1; setTimeout(forwardPass, 300); } wake(); }
+  }, {threshold:.2});
+  io.observe(box);
+  document.fonts && document.fonts.ready.then(layout);
+  idle();
+
+  box.addEventListener('pointerover', enter);
+  box.addEventListener('pointerout', leave);
+  box.addEventListener('click', onClick);
+
+  skillsCleanup = () => { cancelAnimationFrame(raf); clearTimeout(idleTimer); ro.disconnect(); mo.disconnect(); io.disconnect(); pulses = []; visible = false; };
+}
+
 let firstRender = true;
 function route(keepScroll){
   TIKZ = [];
@@ -695,7 +946,7 @@ function route(keepScroll){
   document.querySelectorAll('#nav a').forEach(a =>
     a.dataset.k === key ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
 
-  icons(); mountTikz(); bindToc(); bindContact(); highlightCode();
+  icons(); mountTikz(); bindToc(); bindContact(); highlightCode(); mountSkills();
   if(!firstRender && !keepScroll) window.scrollTo(0,0);
   firstRender = false;
 }

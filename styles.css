@@ -25,7 +25,7 @@
   --bad:oklch(.72 .15 25);
 
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --maxw:860px;
+  --maxw:1000px;
   --e:cubic-bezier(.16,1,.3,1);
 }
 :root[data-theme="light"]{
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3,h4{text-wrap:balance;line-height:1.25;font-weight:700}
 
-.wrap{width:min(var(--maxw),100% - 32px);margin-inline:auto}
+.wrap{width:min(var(--maxw),100% - 24px);margin-inline:auto}
 .eyebrow{font-size:.75rem;color:var(--ink-3)}
 .lead{color:var(--ink-2)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:90}
@@ -150,6 +150,37 @@ main{display:block;min-height:70vh}
 .tech:nth-child(4n+2){color:var(--t2);background:var(--t2-bg)}
 .tech:nth-child(4n+3){color:var(--t3);background:var(--t3-bg)}
 .tech:nth-child(4n+4){color:var(--t4);background:var(--t4-bg)}
+
+/* ---------- compétences : réseau de neurones ---------- */
+.nn{position:relative;border:1px solid var(--rule);border-radius:10px;background:var(--surface);overflow:hidden;
+  background-image:radial-gradient(color-mix(in oklab,var(--rule-2) 55%,transparent) 1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+.nn__cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nn__layers{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:28px 22px}
+.skill--1{--sk:var(--t1)} .skill--2{--sk:var(--t2)} .skill--3{--sk:var(--t3)} .skill--4{--sk:var(--t4)}
+.nn__layer{display:flex;flex-direction:column;align-items:center;gap:16px}
+.nn__nodes{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+.nn__node{--a:0;position:relative;isolation:isolate;font:inherit;font-size:.9rem;font-weight:500;line-height:1.3;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  color:var(--sk);background:color-mix(in oklab,var(--sk) 10%,var(--surface));border:1px solid color-mix(in oklab,var(--sk) 45%,transparent);
+  transition:transform .2s var(--e)}
+/* Lueur d'activation : calque pré-rendu dont seule l'opacité varie (pas de repeinture coûteuse). */
+.nn__node::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;border:1px solid var(--sk);
+  background:color-mix(in oklab,var(--sk) 32%,var(--surface));box-shadow:0 0 16px color-mix(in oklab,var(--sk) 55%,transparent);
+  opacity:var(--a);transition:opacity .12s linear}
+.nn__node:hover,.nn__node:focus-visible{transform:scale(1.06);outline:none}
+.nn__act{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:.6rem;font-weight:500;line-height:1;padding:2px 4px;border-radius:4px;
+  color:var(--bg);background:var(--sk);opacity:calc(var(--a) * 1.4);pointer-events:none}
+.nn__act:empty{display:none}
+.nn__bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--rule);background:var(--surface);font-size:.75rem;color:var(--ink-3)}
+.nn__stats b{color:var(--ink-2);font-weight:500;font-variant-numeric:tabular-nums}
+.nn__ok{color:var(--good)}
+.nn__btns{display:flex;gap:6px}
+.nn__btns button{font:inherit;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:3px 10px;cursor:pointer;transition:border-color .15s,color .15s}
+.nn__btns button:hover{color:var(--ink);border-color:var(--accent)}
+@media(max-width:620px){
+  .nn__layers{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:22px 10px}
+  .nn__nodes{gap:9px}
+  .nn__node{font-size:.72rem;padding:5px 9px;white-space:normal;text-align:center;max-width:100%}
+}
 
 .posts{list-style:none;display:grid;gap:12px}
 .posts li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--ink)}
