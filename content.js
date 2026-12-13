@@ -63,6 +63,11 @@ profile:{
       ],
   skills:['Python', 'C', 'C++','OCaml','Java','SQL','NumPy / SciPy','LaTeX','Git / GitHub',
           {fr:'Data Science',en:'Data Science'}, {fr:'IA',en:'AI'}, {fr:'Algorithmique',en:'Algorithms'},{fr:'Informatique Graphique',en:'Computer Graphics'}],
+  /* Jalons affichés dans « actualités » sur l'accueil (date AAAA, AAAA-MM ou AAAA-MM-JJ). */
+  news:[
+    {date:'2025', text:{fr:'Admis 18e au concours de l’École Polytechnique',
+                        en:'Ranked 18th in the École Polytechnique entrance exam'}}
+  ],
   socials:[
     {label:'GitHub',href:'https://github.com/AntoineTHEOBALDROSA',glyph:'↗'},
     {label:'LinkedIn',href:'https://www.linkedin.com/in/antoine-theobald-rosa-696087381/',glyph:'↗'},

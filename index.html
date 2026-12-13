@@ -1,58 +1,27 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- skill:chrome -->
-<style>
-/* Credit line — bottom-right */
-.design-ui-credit {
-  position: fixed;
-  bottom: 12px;
-  right: 12px;
-  font: 11px/1 system-ui, sans-serif;
-  color: rgba(128,128,128,0.5);
-  pointer-events: none;
-  z-index: 2147483647;
-  transition: opacity 0.4s ease;
-  user-select: none;
-  letter-spacing: 0.02em;
-}
-
-/* Hide chrome on touch devices */
-@media (hover: none) {
-  .design-ui-credit { display: none; }
-}
-
-/* Print fixes */
-@media print {
-  * {
-    transition: none !important;
-    animation: none !important;
-    box-shadow: none !important;
-  }
-  body {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-  .design-ui-credit { display: none !important; }
-}
-
-</style>
-<!-- /skill:chrome -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site personnel</title>
-<meta name="description" content="Site personnel.">
-<meta name="color-scheme" content="light">
+<title>Antoine THEOBALD--ROSA</title>
+<meta name="description" content="Antoine THEOBALD--ROSA, élève-ingénieur à l’École Polytechnique : mathématiques, informatique, machine learning et finance quantitative.">
 
-<!-- Typographie -->
+<!-- Thème appliqué avant le premier rendu (évite le flash). -->
+<script>
+  (function(){
+    var t;
+    try{ t = localStorage.getItem('theme'); }catch(e){}
+    if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
-<!-- LaTeX : KaTeX rend réellement les formules -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 
-<!-- TikZ : LaTeX -> SVG dans le navigateur. L'ordre compte : options, css, bundle -->
 <script>
   window.TikzJaxOptions = {
     renderTimeout: 30000, maxRetries: 1, restartWorkerOnFail: true,
@@ -62,7 +31,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.min.js"></script>
 
-<!-- Feuille de style du site -->
+<!-- Coloration du code : une feuille par thème, activée par app.js -->
+<link id="hl-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<link id="hl-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -71,10 +43,13 @@
 
 <header class="topbar">
   <div class="wrap topbar__in">
-    <a class="wordmark" href="#/"><b>Antoine THEOBALD--ROSA</b></a>
+    <a class="wordmark" href="#/">Antoine THEOBALD--ROSA</a>
     <div class="topbar__right">
       <nav class="navlinks" id="nav" aria-label="Navigation"></nav>
-      <div class="langtoggle" id="lang" role="group" aria-label="Langue / Language"></div>
+      <div class="tools">
+        <div class="langtoggle" id="lang" role="group" aria-label="Langue / Language"></div>
+        <button class="themetoggle" id="theme" type="button"></button>
+      </div>
     </div>
   </div>
 </header>
@@ -90,22 +65,12 @@
 
 <footer><div class="wrap foot" id="foot"></div></footer>
 
-<nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
-
-<!-- KaTeX signale sa disponibilité ; app.js redessine la vue si besoin -->
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
         crossorigin="anonymous"
         onload="document.dispatchEvent(new Event('katex:ready'))"></script>
-
-<!-- Coloration syntaxique du code -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-
-<!-- Icônes -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
-<!-- Contenu, puis application (l'ordre compte) -->
 <script defer src="content.js"></script>
 <script defer src="app.js"></script>
 

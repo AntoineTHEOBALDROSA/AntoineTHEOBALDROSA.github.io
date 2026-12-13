@@ -23,6 +23,14 @@ fr:{
   readTime:n=>n+' min de lecture',
   home:{recent:'Ajouté récemment',kinds:{article:'Article',problem:'Problème',project:'Projet'},
     edu:'Formation',skills:'Compétences',elsewhere:'Ailleurs',
+    sub:'Élève-ingénieur à l’<a href="https://www.polytechnique.edu" target="_blank" rel="noopener">École Polytechnique</a>',
+    contact:'Contact :',cv:'CV',email:'Email',
+    seeking:'<b>Recherche de stage</b> · 3 mois en machine learning ou finance quantitative, entre juin et septembre 2027. N’hésitez pas à <a href="mailto:{email}">me contacter</a>.',
+    news:'actualités',newArticle:'nouvel article :',newProblem:'nouveau problème :',
+    projectsH:'projets',articlesH:'articles',problemsH:'problèmes',eduH:'formation',skillsH:'compétences',
+    allProjects:'tous les projets',allArticles:'tous les articles',allProblems:'tous les problèmes',
+    eduCols:['Établissement','Années','Détail'],
+    top:'↑ Haut de page',theme:['Passer en thème clair','Passer en thème sombre'],
     doors:[
       'Les projets que j’ai réalisés, que ce soit pour les cours, parce que les outils n’existaient pas… ou simplement par curiosité. Parce qu’on apprend par la pratique !',
       'Des articles que j’écris sur ce que je trouve fascinant. Ils sont rangés par domaine : mathématiques, informatique, finance et physique.',
@@ -45,7 +53,7 @@ fr:{
     rows:[['Stage','À partir de juin 2027'],['Sujets','Intelligence Artificielle, Finance Quantitative'],['Lieu','France ou à l’étranger']]},
   nf:{eyebrow:'Erreur 404',h1:'Cette page n’existe pas',
     lead:'Le lien est peut-être ancien, ou l’adresse comporte une faute. Les sections du site sont accessibles depuis le menu.'},
-  foot:{about:'Antoine THEOBALD--ROSA — Paris.',updated:'Dernière mise à jour : octobre 2026.'},
+  foot:{about:'Antoine THEOBALD--ROSA — Paris.',updated:'Dernière mise à jour : décembre 2026.'},
   pending:null,
   langLabel:'Passer en anglais'
 },
@@ -58,6 +66,14 @@ en:{
   readTime:n=>n+' min read',
   home:{recent:'Recently added',kinds:{article:'Article',problem:'Problem',project:'Project'},
     edu:'Education',skills:'Skills',elsewhere:'Elsewhere',
+    sub:'Engineering student at <a href="https://www.polytechnique.edu" target="_blank" rel="noopener">École Polytechnique</a>',
+    contact:'Contact:',cv:'CV',email:'Email',
+    seeking:'<b>Looking for an internship</b> · 3 months in machine learning or quantitative finance, between June and September 2027. Feel free to <a href="mailto:{email}">reach me</a>.',
+    news:'news',newArticle:'new article:',newProblem:'new problem:',
+    projectsH:'projects',articlesH:'articles',problemsH:'problems',eduH:'education',skillsH:'skills',
+    allProjects:'all projects',allArticles:'all articles',allProblems:'all problems',
+    eduCols:['School','Years','Details'],
+    top:'↑ Back to top',theme:['Switch to light mode','Switch to dark mode'],
     doors: [
       "Projects I built for classes, for my own use, or just out of curiosity. I learn by building things.",
       "Articles about topics I find interesting, grouped into mathematics, computer science, finance and physics.",
@@ -81,7 +97,7 @@ en:{
     rows:[['Internship','From June 2027'],['Topics','Artificial Intelligence, Finance'],['Location','Anywhere']]},
   nf:{eyebrow:'Error 404',h1:'This page does not exist',
     lead:'The link may be old, or the address has a typo. All sections are reachable from the menu.'},
-  foot:{about:'Antoine THEOBALD--ROSA — Paris.',updated:'Last updated: October 2026.'},
+  foot:{about:'Antoine THEOBALD--ROSA — Paris.',updated:'Last updated: December 2026.'},
   pending:'Pas encore traduit / Not translated yet: the text below is in French.',
   langLabel:'Switch to French'
 }};
@@ -332,48 +348,82 @@ function pager(prev, next){
 /* =========================================================
    5. Vues
    ========================================================= */
+/* Icônes en ligne (pas de dépendance réseau pour l'en-tête). */
+const ICON = {
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  github:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.12 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86l-.01 2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>'
+};
+const social = kind => (S.profile.socials || []).find(s => (kind === 'cv' ? /\.pdf$/i : new RegExp(kind, 'i')).test(s.href));
+const ext = href => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+const shortDate = iso => {
+  if(/^\d{4}$/.test(iso)) return iso;
+  const d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString(T().locale, {day:'numeric', month:'short', year:'numeric'}).toLowerCase();
+};
+
 function viewHome(){
-  const p = S.profile, u = T();
-  const a0 = [...S.articles].sort((a,b) => b.date.localeCompare(a.date))[0], pb0 = S.problems[0], pj = S.projects[0];
-  const rec = [
-    a0 && [u.home.kinds.article, pick(a0).title, '#/articles/'+a0.cat+'/'+a0.slug, fmtDate(a0.date)],
-    pb0 && [u.home.kinds.problem, pick(pb0).title, '#/problemes/'+pb0.slug, pb0.id],
-    pj && [u.home.kinds.project, pick(pj).title, '#/projets/'+pj.slug, pick(pj).status]
-  ].filter(Boolean);
-  const doors = [
-    ['01', u.nav.projects, '#/projets', u.home.doors[0], u.n.project(S.projects.length)],
-    ['02', u.nav.articles, '#/articles', u.home.doors[1], u.n.article(S.articles.length)],
-    ['03', u.nav.problems, '#/problemes', u.home.doors[2], u.n.problem(S.problems.length)]
-  ];
+  const p = S.profile, u = T().home;
+  const gh = social('github'), li = social('linkedin'), cv = social('cv');
+  const pills = [
+    ['mailto:' + p.email, ICON.mail, u.email],
+    gh && [gh.href, ICON.github, 'GitHub'],
+    li && [li.href, ICON.linkedin, 'LinkedIn'],
+    cv && [cv.href, ICON.file, u.cv]
+  ].filter(Boolean).map(x => '<a class="pill" href="' + x[0] + '"' + ext(x[0]) + '>' + x[1] + x[2] + '</a>').join('');
+
+  /* Bio : on retire la formule d'accueil, inutile pour un lecteur pressé. */
+  const bio = loc(p.bio).slice(0, 2).map(x => x.replace(/^[^<]*<br>/, ''));
+
+  /* Actualités : jalons du profil + derniers contenus datés. */
+  const arts = [...S.articles].sort((a,b) => b.date.localeCompare(a.date));
+  const probs = [...S.problems].sort((a,b) => b.date.localeCompare(a.date));
+  const news = [
+    ...arts.map(a => ({d:a.date, html:u.newArticle + ' <a href="#/articles/'+a.cat+'/'+a.slug+'">' + inline(pick(a).title) + '</a>'})),
+    ...probs.map(q => ({d:q.date, html:u.newProblem + ' <a href="#/problemes/'+q.slug+'">' + inline(pick(q).title) + '</a>'})),
+    ...(p.news || []).map(n => ({d:n.date, html:inline(loc(n.text))}))
+  ].sort((a,b) => b.d.localeCompare(a.d)).slice(0, 5);
+
+  const sec = (title, body, more) => '<section class="sec"><h2 class="sec__h">' + title + '</h2>' + body +
+    (more ? '<a class="sec__more" href="' + more[0] + '">' + more[1] + '</a>' : '') + '</section>';
+
   return '<div class="wrap view">' +
-        '<section class="hero"><div class="hero__main">' +
-      '<div class="hero__identity"><div class="hero__name">' +
-      '<p class="eyebrow">' + loc(p.location) + '</p>' +
-      '<h1>' + p.first + ' <em>' + p.last + '</em></h1></div>' +
-      (p.photo ? '<figure class="portrait"><img src="' + esc(p.photo) + '" alt="' +
-        esc(p.first + ' ' + p.last) + '" width="248" height="248" decoding="async"></figure>' : '') +
-      '</div>' +
-      '<p class="hero__title">' + inline(loc(p.title)) + '</p>' +
-      '<div class="hero__bio prose">' + loc(p.bio).map(x => '<p>'+inline(x)+'</p>').join('') + '</div>' +
-    '</div><aside class="rail">' +
-      '<section><h2>' + u.home.edu + '</h2><ul class="timeline">' +
-        p.formation.map(f => { const d = pick(f); return '<li><span>'+f.y+'</span><div><b>'+d.t+'</b><i>'+d.s+'</i></div></li>'; }).join('') +
-      '</ul></section>' +
-      '<section><h2>' + u.home.skills + '</h2><div class="chips">' +
-        p.skills.map(s => '<span class="chip">'+loc(s)+'</span>').join('') + '</div></section>' +
-      '<section><h2>' + u.home.elsewhere + '</h2><div class="socials">' +
-        p.socials.map(s => '<a href="'+s.href+'"' + (/^https?:/.test(s.href)?' target="_blank" rel="noopener"':'') + '>' +
-          loc(s.label) + '<span aria-hidden="true">'+s.glyph+'</span></a>').join('') + '</div></section>' +
-    '</aside></section>' +
+    '<section class="intro">' +
+      (p.photo ? '<div class="intro__photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.first + ' ' + p.last) + '" width="144" height="144"></div>' : '') +
+      '<div><h1>' + p.first + ' ' + p.last + '</h1>' +
+        '<p class="intro__sub">' + u.sub + '</p>' +
+        '<p class="intro__contact">' + u.contact + '</p><div class="pills">' + pills + '</div></div>' +
+    '</section>' +
+    '<div class="bio">' + bio.map(x => '<p>' + inline(x) + '</p>').join('') + '</div>' +
+    '<p class="seeking">' + u.seeking.replace('{email}', p.email) + '</p>' +
 
-    '<div class="doors stagger">' + doors.map(d =>
-      '<a class="door" href="'+d[2]+'"><span class="door__n">'+d[0]+'</span><h2>'+d[1]+'</h2>' +
-      '<p>'+d[3]+'</p><span class="door__go">'+d[4]+' &nbsp;→</span></a>').join('') + '</div>' +
+    sec(u.news, '<ul class="news">' + news.map(n =>
+      '<li><time>' + shortDate(n.d) + '</time><span>' + n.html + '</span></li>').join('') + '</ul>') +
 
-    '<section class="recent"><h2 class="eyebrow recent__heading">' + u.home.recent + '</h2>' +
-      '<div class="linklist">' + rec.map(r =>
-        '<a href="'+r[2]+'"><span class="kind">'+r[0]+'</span><b>'+inline(r[1])+'</b><span>'+r[3]+'</span></a>').join('') +
-      '</div></section></div>';
+    sec(u.projectsH, '<div class="cards">' + S.projects.slice(0, 4).map(pj => { const c = pick(pj);
+      return '<a class="card" href="#/projets/' + pj.slug + '"><div class="card__top"><h3>' + inline(c.title) + '</h3>' +
+        '<span class="card__year">' + pj.year + '</span></div><p>' + inline(c.blurb) + '</p>' +
+        '<div class="techs">' + pj.tags.map(t => '<span class="tech">' + t.replace(/-/g,' ') + '</span>').join('') + '</div></a>';
+    }).join('') + '</div>', ['#/projets', u.allProjects]) +
+
+    sec(u.articlesH, '<ul class="posts">' + arts.slice(0, 3).map(a =>
+      '<li><a href="#/articles/' + a.cat + '/' + a.slug + '"><b>' + inline(pick(a).title) + '</b><time>' + shortDate(a.date) + '</time></a></li>').join('') +
+      '</ul>', ['#/articles', u.allArticles]) +
+
+    sec(u.problemsH, '<ul class="posts">' + probs.slice(0, 3).map(q =>
+      '<li><a href="#/problemes/' + q.slug + '"><b>' + inline(pick(q).title) + '</b><span>' + q.id + '</span></a></li>').join('') +
+      '</ul>', ['#/problemes', u.allProblems]) +
+
+    sec(u.eduH, '<div class="table-wrap"><table class="table"><thead><tr>' + u.eduCols.map(c => '<th>' + c + '</th>').join('') +
+      '</tr></thead><tbody>' + p.formation.map(f => { const d = pick(f);
+        return '<tr><td>' + d.t + '</td><td class="muted">' + f.y.replace(/^(\d{4})—\1$/, '$1') + '</td><td>' + d.s + '</td></tr>';
+      }).join('') + '</tbody></table></div>') +
+
+    sec(u.skillsH, '<div class="techs">' + p.skills.map(x => '<span class="tech">' + loc(x) + '</span>').join('') + '</div>') +
+  '</div>';
 }
 
 function viewProjects(){
@@ -619,24 +669,43 @@ function viewNotFound(){
    6. Chrome : nav, switch de langue, pied de page
    ========================================================= */
 const NAVITEMS = [
-  ['home','#/','home'],['projects','#/projets','layers'],['articles','#/articles','notebook-text'],
-  ['problems','#/problemes','sigma'],['contact','#/contact','at-sign']
+  ['projects','#/projets'],['articles','#/articles'],['problems','#/problemes']
 ];
+function currentTheme(){ return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const hl = document.getElementById('hl-light'), hd = document.getElementById('hl-dark');
+  if(hl) hl.disabled = t !== 'light';
+  if(hd) hd.disabled = t === 'light';
+  const b = document.getElementById('theme');
+  if(b){
+    const label = T().home.theme[t === 'light' ? 1 : 0];
+    b.innerHTML = t === 'light' ? ICON.moon : ICON.sun;
+    b.setAttribute('aria-label', label); b.title = label;
+  }
+}
 function renderChrome(){
-  const u = T();
+  const u = T(), cv = social('cv');
   document.getElementById('nav').innerHTML = NAVITEMS.map(n =>
-    '<a href="'+n[1]+'" data-k="'+n[0]+'">'+u.nav[n[0]]+'</a>').join('');
-  document.getElementById('tabbar').innerHTML = NAVITEMS.map(n =>
-    '<a href="'+n[1]+'" data-k="'+n[0]+'"><i data-lucide="'+n[2]+'"></i>'+u.nav[n[0]]+'</a>').join('');
+    '<a href="'+n[1]+'" data-k="'+n[0]+'">'+u.nav[n[0]]+'</a>').join('') +
+    (cv ? '<a href="'+cv.href+'" target="_blank" rel="noopener">CV</a>' : '');
   document.getElementById('lang').innerHTML = ['fr','en'].map(l =>
     '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===LANG)+'" lang="'+l+'">'+l.toUpperCase()+'</button>').join('');
   document.getElementById('foot').innerHTML =
-    '<p>'+u.foot.about+'<br>'+u.foot.updated+'</p>' +
-    '<nav>' + NAVITEMS.slice(1).map(n => '<a href="'+n[1]+'">'+u.nav[n[0]]+'</a>').join('') + '</nav>' +
-    '<p><a href="https://github.com/AntoineTHEOBALDROSA" target="_blank" rel="noopener">GitHub</a> · ' +
-    '<a href="https://www.linkedin.com/in/antoine-theobald-rosa-696087381/" target="_blank" rel="noopener">LinkedIn</a></p>';
+    '<span>© ' + new Date().getFullYear() + ' Antoine THEOBALD--ROSA</span>' +
+    '<a href="#" id="totop">' + u.home.top + '</a>';
   document.documentElement.lang = LANG;
+  applyTheme(currentTheme());
 }
+document.addEventListener('click', e => {
+  if(e.target.closest('#theme')){
+    const t = currentTheme() === 'light' ? 'dark' : 'light';
+    try{ localStorage.setItem('theme', t); }catch(err){}
+    applyTheme(t);
+  } else if(e.target.closest('#totop')){
+    e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
 function setLang(l){
   if(l === LANG) return;
   LANG = l;
@@ -683,7 +752,7 @@ function route(keepScroll){
 
   const h1 = main.querySelector('h1');
   document.title = 'Antoine THEOBALD--ROSA';
-  document.querySelectorAll('#nav a, #tabbar a').forEach(a =>
+  document.querySelectorAll('#nav a').forEach(a =>
     a.dataset.k === key ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
 
   icons(); mountTikz(); bindProblems(); bindContact(); highlightCode();
