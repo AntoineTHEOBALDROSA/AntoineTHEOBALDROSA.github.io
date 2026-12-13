@@ -16,35 +16,26 @@ if(!S){ main.innerHTML = '<div class="wrap"><p class="noscript">content.js n’a
 const UI = {
 fr:{
   code:'fr', locale:'fr-FR', other:'en',
-  nav:{home:'Accueil',projects:'Projets',articles:'Articles',problems:'Problèmes',contact:'Contact'},
+  nav:{home:'Accueil',blog:'Blog',research:'Recherche',projects:'Projets',contact:'Contact'},
   crumbHome:'Accueil',
-  n:{project:n=>n+(n>1?' projets':' projet'),article:n=>n+(n>1?' articles':' article'),
-     problem:n=>n+(n>1?' problèmes':' problème'),category:n=>n+(n>1?' catégories':' catégorie')},
+  n:{project:n=>n+(n>1?' projets':' projet'),article:n=>n+(n>1?' articles':' article')},
   readTime:n=>n+' min de lecture',
-  home:{recent:'Ajouté récemment',kinds:{article:'Article',problem:'Problème',project:'Projet'},
-    edu:'Formation',skills:'Compétences',elsewhere:'Ailleurs',
+  home:{edu:'Formation',skills:'Compétences',elsewhere:'Ailleurs',
     sub:'Élève-ingénieur à l’<a href="https://www.polytechnique.edu" target="_blank" rel="noopener">École Polytechnique</a>',
     contact:'Contact :',cv:'CV',email:'Email',
     seeking:'<b>Recherche de stage</b> · 3 mois en machine learning ou finance quantitative, entre juin et septembre 2027. N’hésitez pas à <a href="mailto:{email}">me contacter</a>.',
-    news:'actualités',newArticle:'nouvel article :',newProblem:'nouveau problème :',
-    projectsH:'projets',articlesH:'articles',problemsH:'problèmes',eduH:'formation',skillsH:'compétences',
-    allProjects:'tous les projets',allArticles:'tous les articles',allProblems:'tous les problèmes',
+    news:'actualités',newArticle:'nouvel article :',
+    projectsH:'projets',blogH:'blog',eduH:'formation',skillsH:'compétences',
+    allProjects:'tous les projets',allArticles:'tous les articles',
     eduCols:['Établissement','Années','Détail'],
-    top:'↑ Haut de page',theme:['Passer en thème clair','Passer en thème sombre'],
-    doors:[
-      'Les projets que j’ai réalisés, que ce soit pour les cours, parce que les outils n’existaient pas… ou simplement par curiosité. Parce qu’on apprend par la pratique !',
-      'Des articles que j’écris sur ce que je trouve fascinant. Ils sont rangés par domaine : mathématiques, informatique, finance et physique.',
-      'Une compilation des plus beaux exercices que j’ai rencontrés. Venez vous casser la tête sur des exercices pas toujours faciles !']},
-  projects:{h1:'Projets',lead:'Vous trouverez ici une liste des projets que j’ai réalisés. Ces projets ont parfois été menés pour les cours, mais plus souvent ils l’ont été pour répondre à des besoins personnels. Vous trouverez pour la plupart des projets la motivation du projet, les fonctionnalités du produit final, les problèmes rencontrés et ce que j’ai appris lors de sa conception.<br><br>Comme la plupart des projets sont en libre accès sur mon GitHub, amusez-vous à les installer et à jouer avec !',
-    sheet:'Fiche technique',links:'Liens',stack:'Techniques',prev:'Projet précédent',next:'Projet suivant'},
-  articles:{h1:'Articles',lead:n=>'“Study hard what interests you the most in the most undisciplined, irreverent and original manner possible.” Feynman<br><br>Il y a actuellement '+n+' articles : bonne lecture !',
-    allCats:'Toutes les catégories',prev:'Article précédent',next:'Article suivant'},
-  problems:{h1:'Problèmes',lead:'Vous trouverez ici un recueil de problèmes et d’exercices, parmi les plus élégants et surprenants que j’ai rencontrés au cours de ma scolarité et de mes lectures personnelles.<br><br>Chacun vient avec un indice, puis une solution détaillée. Mais prenez le temps de chercher une solution, une piste tout du moins, pour que le problème vous soit utile et que vous en perceviez l’élégance. Mais surtout, prenez du plaisir à réfléchir à ces jolis problèmes… en somme, amusez-vous.',
-    domain:'Domaine',theme:'Thème',search:'Rechercher un mot, un thème, un identifiant…',clear:'Effacer la recherche',
-    results:(n,t)=>n+(n>1?' problèmes':' problème')+' sur '+t,none:'aucun résultat',reset:'Réinitialiser',
-    empty:'Aucun problème ne correspond. Les filtres se cumulent : un problème doit porter <em>tous</em> les tags sélectionnés.',
-    showAll:'Tout afficher',hint:'Indice',solution:'Solution complète',written:'rédigé le',
-    difficulty:n=>'Difficulté '+n+' sur 3',all:'Tous les problèmes',prev:'Précédent',next:'Suivant'},
+    top:'↑ Haut de page',theme:['Passer en thème clair','Passer en thème sombre']},
+  projects:{h1:'Projets',lead:'Des projets menés pour les cours ou pour répondre à des besoins personnels. Pour chacun : la motivation, le fonctionnement, les difficultés rencontrées et ce que j’en ai appris. La plupart sont en libre accès sur GitHub.',
+    all:'tous',source:'Source',abstract:'Résumé',toc:'Sommaire',contents:n=>'sommaire · '+n+(n>1?' sections':' section'),
+    prev:'plus récent',next:'plus ancien',empty:'Aucun projet dans cette catégorie.'},
+  blog:{h1:'Blog',lead:'“Study hard what interests you the most in the most undisciplined, irreverent and original manner possible.” — Feynman<br><br>Des articles sur ce que je trouve fascinant : mathématiques, informatique, finance et physique.',
+    prev:'Article précédent',next:'Article suivant',all:'Tous les articles'},
+  research:{h1:'Recherche',lead:'Publications, prépublications et travaux de recherche.',
+    empty:'Rien pour l’instant — les premiers travaux arrivent bientôt.'},
   contact:{h1:'Contact',
     lead:'Je suis à la recherche d\'un stage de trois mois en machine learning et finance quantitative entre juin 2027 et septembre 2027.',
     p:['N\'hésitez pas à me contacter pour toute question.'],
@@ -59,36 +50,26 @@ fr:{
 },
 en:{
   code:'en', locale:'en-GB', other:'fr',
-  nav:{home:'Home',projects:'Projects',articles:'Articles',problems:'Problems',contact:'Contact'},
+  nav:{home:'Home',blog:'Blog',research:'Research',projects:'Projects',contact:'Contact'},
   crumbHome:'Home',
-  n:{project:n=>n+' project'+(n>1?'s':''),article:n=>n+' article'+(n>1?'s':''),
-     problem:n=>n+' problem'+(n>1?'s':''),category:n=>n+' categor'+(n>1?'ies':'y')},
+  n:{project:n=>n+' project'+(n>1?'s':''),article:n=>n+' post'+(n>1?'s':'')},
   readTime:n=>n+' min read',
-  home:{recent:'Recently added',kinds:{article:'Article',problem:'Problem',project:'Project'},
-    edu:'Education',skills:'Skills',elsewhere:'Elsewhere',
+  home:{edu:'Education',skills:'Skills',elsewhere:'Elsewhere',
     sub:'Engineering student at <a href="https://www.polytechnique.edu" target="_blank" rel="noopener">École Polytechnique</a>',
     contact:'Contact:',cv:'CV',email:'Email',
     seeking:'<b>Looking for an internship</b> · 3 months in machine learning or quantitative finance, between June and September 2027. Feel free to <a href="mailto:{email}">reach me</a>.',
-    news:'news',newArticle:'new article:',newProblem:'new problem:',
-    projectsH:'projects',articlesH:'articles',problemsH:'problems',eduH:'education',skillsH:'skills',
-    allProjects:'all projects',allArticles:'all articles',allProblems:'all problems',
+    news:'news',newArticle:'new post:',
+    projectsH:'projects',blogH:'blog',eduH:'education',skillsH:'skills',
+    allProjects:'all projects',allArticles:'all posts',
     eduCols:['School','Years','Details'],
-    top:'↑ Back to top',theme:['Switch to light mode','Switch to dark mode'],
-    doors: [
-      "Projects I built for classes, for my own use, or just out of curiosity. I learn by building things.",
-      "Articles about topics I find interesting, grouped into mathematics, computer science, finance and physics.",
-      "Some of my favourite problems. Give them a try: a few are quite challenging!"
-    ]},
-  projects:{h1:'Projects',lead:'These are projects I built for classes or to solve problems of my own. I explain what I wanted to do, how the project works, what went wrong and what I learned.<br><br>Most are on GitHub. Feel free to download them and try them out.',
-    sheet:'Tech sheet',links:'Links',stack:'Stack',prev:'Previous project',next:'Next project'},
-  articles:{h1:'Articles',lead:n=>'“Study hard what interests you the most in the most undisciplined, irreverent and original manner possible.” Feynman<br><br>There are currently '+n+' articles: happy reading!',
-    allCats:'All categories',prev:'Previous article',next:'Next article'},
-  problems:{h1:'Problems',lead:'These are problems I enjoyed during my studies or found in my own reading.<br><br>Each has a hint and a full solution. Try working on it before opening either: even finding a starting point makes the solution more rewarding. Above all, have fun!',
-    domain:'Field',theme:'Topic',search:'Search a word, a topic, an identifier…',clear:'Clear search',
-    results:(n,t)=>n+' of '+t+' problem'+(t>1?'s':''),none:'no result',reset:'Reset',
-    empty:'No problem matches. Filters combine: a problem must carry <em>all</em> selected tags.',
-    showAll:'Show all',hint:'Hint',solution:'Full solution',written:'written on',
-    difficulty:n=>'Difficulty '+n+' out of 3',all:'All problems',prev:'Previous',next:'Next'},
+    top:'↑ Back to top',theme:['Switch to light mode','Switch to dark mode']},
+  projects:{h1:'Projects',lead:'Projects I built for classes or to solve problems of my own. For each one: why I built it, how it works, what went wrong and what I learned. Most are on GitHub.',
+    all:'all',source:'Source',abstract:'Abstract',toc:'Table of contents',contents:n=>'contents · '+n+' section'+(n>1?'s':''),
+    prev:'newer',next:'older',empty:'No project in this category.'},
+  blog:{h1:'Blog',lead:'“Study hard what interests you the most in the most undisciplined, irreverent and original manner possible.” — Feynman<br><br>Posts about things I find fascinating: mathematics, computer science, finance and physics.',
+    prev:'Previous post',next:'Next post',all:'All posts'},
+  research:{h1:'Research',lead:'Publications, preprints and research work.',
+    empty:'Nothing yet — first papers coming soon.'},
   contact:{h1:'Contact',
     lead:'I am looking for a three-month internship in machine learning and quantitative finance between June and September 2027.',
     p:['Feel free to get in touch if you have any questions.'],
@@ -123,7 +104,6 @@ function isPending(o, field){ return LANG !== 'fr' && !(o[LANG] && o[LANG][field
 
 const tagLabel = id => (S.tags[id] ? loc(S.tags[id]) : id);
 const catOf = id => S.cats.find(c => c.id === id);
-const artsOf = id => S.articles.filter(a => a.cat === id).sort((a,b) => b.date.localeCompare(a.date));
 const fmtDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString(T().locale, {day:'numeric', month:'long', year:'numeric'});
 
 /* =========================================================
@@ -287,19 +267,6 @@ const FIG = {
         : '<rect x="'+(8+x*13)+'" y="'+(8+y*13)+'" width="11" height="11" class="l" stroke-width=".5"/>'; }
     return svg(o); }
 };
-const thumb = (value, alt = '') => {
-  const isImage =
-    typeof value === 'string' &&
-    /^(https?:\/\/|\.?\.?\/|images\/)/.test(value);
-
-  if (isImage) {
-    return '<div class="thumb thumb--image">' +
-      '<img src="' + esc(value) + '" alt="' + esc(alt) + '" loading="lazy">' +
-      '</div>';
-  }
-
-  return '<div class="thumb">' + (FIG[value] || FIG.dots)() + '</div>';
-};
 const figure = (k, caption) =>
   '<figure><div class="shot"><div class="shot__bar"><b></b><b></b><b></b></div>' +
   '<div class="shot__body">' + (FIG[k] || FIG.dots)() + '</div></div>' +
@@ -327,9 +294,6 @@ function mountTikz(){
 const crumbs = items => '<nav class="crumbs" aria-label="' + (LANG==='fr' ? 'Fil d’Ariane' : 'Breadcrumb') + '">' +
   items.map((it,i) => (i ? '<span aria-hidden="true">/</span>' : '') +
     (it[1] ? '<a href="'+it[1]+'">'+it[0]+'</a>' : '<span>'+it[0]+'</span>')).join('') + '</nav>';
-
-const levelDots = n => '<span class="level" aria-label="' + T().problems.difficulty(n) + '">' +
-  [1,2,3].map(i => '<b class="' + (i<=n ? 'on' : '') + '"></b>').join('') + '</span>';
 
 const notice = () => T().pending
   ? '<div class="notice"><i data-lucide="languages"></i><p>' + T().pending +
@@ -378,12 +342,10 @@ function viewHome(){
   /* Bio : on retire la formule d'accueil, inutile pour un lecteur pressé. */
   const bio = loc(p.bio).slice(0, 2).map(x => x.replace(/^[^<]*<br>/, ''));
 
-  /* Actualités : jalons du profil + derniers contenus datés. */
-  const arts = [...S.articles].sort((a,b) => b.date.localeCompare(a.date));
-  const probs = [...S.problems].sort((a,b) => b.date.localeCompare(a.date));
+  /* Actualités : jalons du profil + derniers articles du blog. */
+  const arts = postsSorted();
   const news = [
-    ...arts.map(a => ({d:a.date, html:u.newArticle + ' <a href="#/articles/'+a.cat+'/'+a.slug+'">' + inline(pick(a).title) + '</a>'})),
-    ...probs.map(q => ({d:q.date, html:u.newProblem + ' <a href="#/problemes/'+q.slug+'">' + inline(pick(q).title) + '</a>'})),
+    ...arts.map(a => ({d:a.date, html:u.newArticle + ' <a href="#/blog/'+a.slug+'">' + inline(pick(a).title) + '</a>'})),
     ...(p.news || []).map(n => ({d:n.date, html:inline(loc(n.text))}))
   ].sort((a,b) => b.d.localeCompare(a.d)).slice(0, 5);
 
@@ -409,13 +371,9 @@ function viewHome(){
         '<div class="techs">' + pj.tags.map(t => '<span class="tech">' + t.replace(/-/g,' ') + '</span>').join('') + '</div></a>';
     }).join('') + '</div>', ['#/projets', u.allProjects]) +
 
-    sec(u.articlesH, '<ul class="posts">' + arts.slice(0, 3).map(a =>
-      '<li><a href="#/articles/' + a.cat + '/' + a.slug + '"><b>' + inline(pick(a).title) + '</b><time>' + shortDate(a.date) + '</time></a></li>').join('') +
-      '</ul>', ['#/articles', u.allArticles]) +
-
-    sec(u.problemsH, '<ul class="posts">' + probs.slice(0, 3).map(q =>
-      '<li><a href="#/problemes/' + q.slug + '"><b>' + inline(pick(q).title) + '</b><span>' + q.id + '</span></a></li>').join('') +
-      '</ul>', ['#/problemes', u.allProblems]) +
+    sec(u.blogH, '<ul class="posts">' + arts.slice(0, 3).map(a =>
+      '<li><a href="#/blog/' + a.slug + '"><b>' + inline(pick(a).title) + '</b><time>' + shortDate(a.date) + '</time></a></li>').join('') +
+      '</ul>', ['#/blog', u.allArticles]) +
 
     sec(u.eduH, '<div class="table-wrap"><table class="table"><thead><tr>' + u.eduCols.map(c => '<th>' + c + '</th>').join('') +
       '</tr></thead><tbody>' + p.formation.map(f => { const d = pick(f);
@@ -426,16 +384,40 @@ function viewHome(){
   '</div>';
 }
 
-function viewProjects(){
+/* ---------- projets ---------- */
+const techs = list => (list || []).map(t => '<span class="tech">' + esc(t.replace(/-/g,' ')) + '</span>').join('');
+const codeLinkOf = c => c.links && c.links.find(l => /code|source/i.test(l[0]) || /github/i.test(l[1]));
+const sourceBtn = (href, label) => '<a class="btn btn--compact" href="' + href + '" target="_blank" rel="noopener">' +
+  ICON.github + '<span>' + label + '</span></a>';
+
+function viewProjects(filter){
   const u = T().projects;
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.projects]]) +
-    '<header class="pagehead"><h1>'+u.h1+'</h1><p class="lead">'+u.lead+'</p></header>' +
-    '<div class="rows stagger">' + S.projects.map((p,i) => { const c = pick(p);
-      return '<a class="row row--project" href="#/projets/'+p.slug+'" style="--i:'+i+'">' + thumb(p.thumb, c.title) +
-        '<div class="row__body"><div class="row__meta"><span class="year">'+p.year+'</span><span class="tag">'+c.status+'</span></div>' +
-        '<h2>'+inline(c.title)+'</h2><p>'+inline(c.blurb)+'</p>' +
-        '<div class="row__meta">' + p.tags.map(t => '<span class="tag">'+t+'</span>').join('') + '</div></div></a>';
-    }).join('') + '</div></div>';
+  const cats = [];
+  S.projects.forEach(p => { if(p.cat && cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+  const count = c => S.projects.filter(p => p.cat === c).length;
+  const active = cats.indexOf(filter) >= 0 ? filter : null;
+  const list = S.projects.filter(p => !active || p.cat === active);
+  const chip = (href, label, n, on) => '<a class="fchip" href="' + href + '"' + (on ? ' aria-current="true"' : '') + '>' +
+    label + '<span class="fchip__n">' + n + '</span></a>';
+
+  return '<div class="wrap view">' +
+    '<header class="pagehead"><h1>'+u.h1+'</h1><p class="lead">'+u.lead+'</p>' +
+      '<nav class="filterbar" aria-label="' + (LANG==='fr'?'Catégories':'Categories') + '">' +
+        chip('#/projets', u.all, S.projects.length, !active) +
+        cats.map(c => chip('#/projets?c=' + encodeURIComponent(c), c, count(c), c === active)).join('') +
+      '</nav></header>' +
+    (list.length ? '<div class="plist stagger">' + list.map(p => { const c = pick(p), code = codeLinkOf(c);
+      return '<article class="pitem">' +
+        '<span class="pitem__year">' + p.year + '</span>' +
+        '<div class="pitem__body">' +
+          '<div class="pitem__head"><h2><a href="#/projets/' + p.slug + '">' + inline(c.title) + '</a></h2>' +
+            (code ? sourceBtn(code[1], u.source) : '') + '</div>' +
+          '<p>' + inline(c.blurb) + '</p>' +
+          '<div class="techs">' + (p.cat ? '<a class="hashtag" href="#/projets?c=' + encodeURIComponent(p.cat) + '">#' + p.cat + '</a>' : '') +
+            techs(p.tags) + '</div>' +
+        '</div></article>';
+    }).join('') + '</div>' : '<p class="empty-note">' + u.empty + '</p>') +
+  '</div>';
 }
 
 function viewProject(slug){
@@ -443,170 +425,124 @@ function viewProject(slug){
   if(i < 0) return viewNotFound();
   const p = S.projects[i], c = pick(p), u = T().projects;
   const prev = S.projects[i-1], next = S.projects[i+1];
-  const t = plain(c.title);
 
-  // 1. On cherche uniquement le lien GitHub / Code source (on ignore les notes d'implémentation)
-  const codeLink = c.links && c.links.find(l => /code/i.test(l[0]) || /github/i.test(l[1]));
+  const links = (c.links || []).map(l => {
+    const gh = /github/i.test(l[1]);
+    return '<a class="btn btn--compact" href="' + l[1] + '"' + ext(l[1]) + '>' + (gh ? ICON.github : ICON.file) + '<span>' + inline(l[0]) + '</span></a>';
+  }).join('');
 
-  // 2. Bouton GitHub stylisé pour s'aligner parfaitement avec les badges (chips)
-  const githubBtn = codeLink
-    ? '<a class="btn btn--a btn--compact" href="' + codeLink[1] + '" target="_blank" rel="noopener">' +
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>' +
-        inline(codeLink[0]) +
-      '</a>'
+  const nav = (x, label, cls) => x
+    ? '<a class="older__link ' + cls + '" href="#/projets/' + x.slug + '"><span class="eyebrow">' + label + '</span>' + inline(pick(x).title) + '</a>'
     : '';
 
-  // 3. Liste des tags
-  const tagsHtml = (p.tags && p.tags.length)
-    ? p.tags.map(x => '<span class="chip">' + x + '</span>').join('')
-    : '';
-
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.projects,'#/projets'],[t.length>34?t.slice(0,32)+'…':t]]) +
-    '<header class="pagehead">' +
-      '<div class="row__meta">' +
-        '<span class="year">' + p.year + '</span>' +
-        '<span class="tag">' + c.role + '</span>' +
-        '<span class="tag">' + c.status + '</span>' +
-      '</div>' +
+  return '<div class="wrap wrap--wide view">' +
+    '<header class="pagehead project__head">' +
       '<h1>' + inline(c.title) + '</h1>' +
-      '<p class="lead">' + inline(c.lead) + '</p>' +
-      // Les tags et le bouton Code source sont côte à côte sur la même ligne
-      '<div class="chips project__links">' +
-        tagsHtml +
-        githubBtn +
+      '<div class="project__meta">' +
+        '<div class="project__tags"><span class="year">' + p.year + '</span>' +
+          (p.cat ? '<span class="dot">·</span><a class="hashtag hashtag--bare" href="#/projets?c=' + encodeURIComponent(p.cat) + '">#' + p.cat + '</a>' : '') +
+          '<span class="dot">·</span><span class="techs">' + techs(p.tags) + '</span></div>' +
+        '<div class="btnrow">' + links + '</div>' +
       '</div>' +
+      '<div class="abstract"><span class="eyebrow">' + u.abstract + '</span><p>' + inline(c.lead) + '</p></div>' +
     '</header>' +
-    '<div class="detail">' + (isPending(p,'body') ? notice() : '') +
-      '<article class="prose project__body">' + md(c.body) + '</article>' +
-      '<div class="project__back"><a class="btn" href="#/projets">← ' + u.h1 + '</a></div>' +
+    '<div class="project__layout">' +
+      '<div class="detail">' + (isPending(p,'body') ? notice() : '') +
+        '<article class="prose project__body">' + md(c.body) + '</article>' +
+      '</div>' +
+      '<aside class="toc" id="toc" hidden><p class="toc__h">' + u.toc + '</p><ol></ol></aside>' +
     '</div>' +
-    pager(prev && [u.prev, pick(prev).title, '#/projets/' + prev.slug], next && [u.next, pick(next).title, '#/projets/' + next.slug]) +
-    '</div>';
+    ((prev || next) ? '<nav class="older">' + nav(prev, '← ' + u.prev, 'older__prev') + nav(next, u.next + ' →', 'older__next') + '</nav>' : '') +
+  '</div>';
 }
 
-function viewArticles(){
-  const u = T().articles;
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.articles]]) +
-    '<header class="pagehead"><h1>'+u.h1+'</h1><p class="lead">'+u.lead(S.articles.length)+'</p></header>' +
-    '<div class="rows stagger">' + S.cats.map((c,i) => { const d = pick(c), n = artsOf(c.id).length;
-      return '<a class="cat" href="#/articles/'+c.id+'" style="--i:'+i+'"><h2>'+d.name+'</h2>' +
-        '<span class="cat__count">'+T().n.article(n)+' &nbsp;→</span><p>'+inline(d.blurb)+'</p></a>';
-    }).join('') + '</div></div>';
+/* Sommaire du projet : construit depuis les ## et ### du texte, section active surlignée. */
+let tocObserver = null;
+/* Titre du sommaire : on garde le rendu KaTeX visible, pas sa copie MathML/LaTeX. */
+function headingText(h){
+  const c = h.cloneNode(true);
+  c.querySelectorAll('.katex-mathml, annotation').forEach(x => x.remove());
+  return c.innerHTML.trim();
+}
+function bindToc(){
+  if(tocObserver){ tocObserver.disconnect(); tocObserver = null; }
+  const toc = document.getElementById('toc');
+  if(!toc) return;
+  const heads = [...document.querySelectorAll('.project__body > h2, .project__body > h3')];
+  if(heads.length < 2) return;
+  let n = 0;
+  toc.querySelector('ol').innerHTML = heads.map((h, i) => {
+    h.id = 'sec-' + i;
+    const lvl2 = h.tagName === 'H2';
+    if(lvl2) n++;
+    return '<li class="' + (lvl2 ? 'toc__l2' : 'toc__l3') + '"><a href="#" data-sec="' + h.id + '">' +
+      (lvl2 ? '<span class="toc__n">' + String(n).padStart(2,'0') + '</span>' : '') +
+      '<span>' + headingText(h).replace(/^\d+[.)]\s*/, '') + '</span></a></li>';
+  }).join('');
+  toc.hidden = false;
+  const links = toc.querySelectorAll('a[data-sec]');
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.sec).scrollIntoView({behavior:'smooth', block:'start'});
+  }));
+  if('IntersectionObserver' in window){
+    const setActive = id => links.forEach(a => a.classList.toggle('on', a.dataset.sec === id));
+    tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => { if(en.isIntersecting) setActive(en.target.id); });
+    }, {rootMargin:'-70px 0px -70% 0px'});
+    heads.forEach(h => tocObserver.observe(h));
+  }
 }
 
-function viewCategory(id){
-  const cat = catOf(id); if(!cat) return viewNotFound();
-  const d = pick(cat), arts = artsOf(id);
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.articles,'#/articles'],[d.name]]) +
-    '<header class="pagehead"><h1>'+d.name+'</h1><p class="lead">'+inline(d.blurb)+'</p></header>' +
-    '<div class="rows stagger">' + arts.map((a,i) => { const c = pick(a);
-      return '<a class="row" href="#/articles/'+id+'/'+a.slug+'" style="--i:'+i+'"><div class="row__body">' +
-        '<div class="row__meta"><span class="year">'+fmtDate(a.date)+'</span><span class="tag">'+T().readTime(a.read)+'</span></div>' +
-        '<h2>'+inline(c.title)+'</h2><p>'+inline(c.blurb)+'</p></div></a>';
-    }).join('') + '</div>' +
-    '<div class="category__back"><a class="btn" href="#/articles">← '+T().articles.allCats+'</a></div></div>';
+/* ---------- blog ---------- */
+const postsSorted = () => [...S.articles].sort((a,b) => b.date.localeCompare(a.date));
+const catTag = a => { const c = catOf(a.cat); return c ? '<span class="hashtag hashtag--bare">#' + esc(pick(c).name.toLowerCase()) + '</span>' : ''; };
+
+function viewBlog(){
+  const u = T().blog, posts = postsSorted();
+  const years = [...new Set(posts.map(a => a.date.slice(0,4)))];
+  return '<div class="wrap view">' +
+    '<header class="pagehead"><h1>'+u.h1+'</h1><p class="lead">'+u.lead+'</p></header>' +
+    years.map(y => { const ps = posts.filter(a => a.date.startsWith(y));
+      return '<section class="yeargroup"><h2 class="yeargroup__h">' + y + '<span>' + T().n.article(ps.length) + '</span></h2>' +
+        '<div class="postlist stagger">' + ps.map(a => { const c = pick(a);
+          return '<a class="post" href="#/blog/' + a.slug + '">' +
+            '<div class="post__top"><h3>' + inline(c.title) + '</h3><time>' + shortDate(a.date) + '</time></div>' +
+            '<div class="post__meta"><span>' + T().readTime(a.read) + '</span>' + catTag(a) + '</div></a>';
+        }).join('') + '</div></section>';
+    }).join('') +
+  '</div>';
 }
 
-function viewArticle(catId, slug){
-  const cat = catOf(catId); if(!cat) return viewNotFound();
-  const arts = artsOf(catId), i = arts.findIndex(a => a.slug === slug);
+function viewPost(slug){
+  const posts = postsSorted(), i = posts.findIndex(a => a.slug === slug);
   if(i < 0) return viewNotFound();
-  const a = arts[i], c = pick(a), d = pick(cat), u = T().articles;
-  const prev = arts[i-1], next = arts[i+1], t = plain(c.title);
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.articles,'#/articles'],[d.name,'#/articles/'+catId],[t.length>30?t.slice(0,28)+'…':t]]) +
-    '<header class="pagehead"><p class="eyebrow">'+d.name+' · '+fmtDate(a.date)+' · '+T().readTime(a.read)+'</p>' +
+  const a = posts[i], c = pick(a), u = T().blog, cat = catOf(a.cat);
+  const prev = posts[i+1], next = posts[i-1];
+  return '<div class="wrap view">' +
+    '<header class="pagehead"><p class="eyebrow">' + (cat ? pick(cat).name + ' · ' : '') + fmtDate(a.date) + ' · ' + T().readTime(a.read) + '</p>' +
     '<h1>'+inline(c.title)+'</h1><p class="lead">'+inline(c.blurb)+'</p></header>' +
     '<div class="detail">' + (isPending(a,'body') ? notice() : '') +
       '<article class="prose">' + md(c.body) + '</article>' +
-      '<div><a class="btn btn--a" href="#/articles/'+catId+'">← '+d.name+'</a></div></div>' +
-    pager(prev && [u.prev, pick(prev).title, '#/articles/'+catId+'/'+prev.slug],
-          next && [u.next, pick(next).title, '#/articles/'+catId+'/'+next.slug]) + '</div>';
+      '<div><a class="btn btn--a" href="#/blog">← '+u.all+'</a></div></div>' +
+    pager(prev && [u.prev, pick(prev).title, '#/blog/'+prev.slug],
+          next && [u.next, pick(next).title, '#/blog/'+next.slug]) + '</div>';
 }
 
-/* ---------- problèmes : filtres ---------- */
-const THEMES = [...new Set(S.problems.flatMap(p => p.tags))].filter(t => S.domains.indexOf(t) < 0).sort();
-let F = {tags:new Set(), q:''};
-
-function viewProblems(){
-  const u = T().problems;
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.problems]]) +
+/* ---------- recherche ---------- */
+function viewResearch(){
+  const u = T().research, papers = S.research || [];
+  return '<div class="wrap view">' +
     '<header class="pagehead"><h1>'+u.h1+'</h1><p class="lead">'+u.lead+'</p></header>' +
-    '<div class="filters">' +
-      '<div class="search"><i data-lucide="search"></i>' +
-        '<input id="q" type="search" placeholder="'+u.search+'" aria-label="'+u.search+'" value="'+F.q.replace(/"/g,'&quot;')+'">' +
-        '<button id="qclear" type="button" aria-label="'+u.clear+'"'+(F.q?'':' hidden')+'><i data-lucide="x"></i></button></div>' +
-      '<div class="filtergroup"><span class="eyebrow">'+u.domain+'</span>' + S.domains.map(fchip).join('') + '</div>' +
-      '<div class="filtergroup"><span class="eyebrow">'+u.theme+'</span>' + THEMES.map(fchip).join('') + '</div>' +
-    '</div><div id="plist-wrap">' + problemList() + '</div></div>';
-}
-const fchip = id => '<button class="fchip" type="button" data-tag="'+id+'" aria-pressed="'+F.tags.has(id)+'">' + tagLabel(id) + '</button>';
-
-function haystack(p){
-  const bits = [p.id, p.tags.join(' ')];
-  ['fr','en'].forEach(l => { if(p[l]) bits.push(p[l].title || '', p[l].blurb || ''); });
-  p.tags.forEach(t => { if(S.tags[t]) bits.push(S.tags[t].fr, S.tags[t].en); });
-  return bits.join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-function matches(p){
-  if(![...F.tags].every(t => p.tags.indexOf(t) >= 0)) return false;
-  if(!F.q) return true;
-  return haystack(p).includes(F.q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
-}
-function problemList(){
-  const u = T().problems, list = S.problems.filter(matches), active = F.tags.size || F.q;
-  let out = '<div class="resultline" role="status">' +
-    (list.length ? u.results(list.length, S.problems.length) : u.none) +
-    (active ? '<button id="reset" type="button">'+u.reset+'</button>' : '') + '</div>';
-  if(!list.length){
-    return out + '<div class="empty"><i data-lucide="search-x" width="26" height="26"></i><p>' + u.empty + '</p>' +
-      '<button class="btn" id="reset2" type="button">' + u.showAll + '</button></div>';
-  }
-  return out + '<div class="plist stagger">' + list.map((p,i) => { const c = pick(p);
-    return '<a class="prob" href="#/problemes/'+p.slug+'" style="--i:'+Math.min(i,8)+'">' +
-      '<span class="prob__id">'+p.id+'</span><div><h2>'+inline(c.title)+'</h2>' +
-      '<div class="prob__tags">' + p.tags.map(t => '<span class="tag">'+tagLabel(t)+'</span>').join('') + '</div></div>' +
-      levelDots(p.level) + '</a>';
-  }).join('') + '</div>';
-}
-function bindProblems(){
-  const wrap = document.getElementById('plist-wrap');
-  if(!wrap) return;
-  const q = document.getElementById('q'), clear = document.getElementById('qclear');
-  const refresh = () => { wrap.innerHTML = problemList(); icons(); bindReset(); };
-  function bindReset(){
-    ['reset','reset2'].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener('click', () => {
-      F = {tags:new Set(), q:''}; q.value = ''; clear.hidden = true;
-      document.querySelectorAll('.fchip').forEach(b => b.setAttribute('aria-pressed','false')); refresh();
-    }); });
-  }
-  document.querySelectorAll('.fchip').forEach(b => b.addEventListener('click', () => {
-    const t = b.dataset.tag;
-    F.tags.has(t) ? F.tags.delete(t) : F.tags.add(t);
-    b.setAttribute('aria-pressed', F.tags.has(t)); refresh();
-  }));
-  q.addEventListener('input', () => { F.q = q.value; clear.hidden = !F.q; refresh(); });
-  clear.addEventListener('click', () => { F.q = ''; q.value = ''; clear.hidden = true; q.focus(); refresh(); });
-  bindReset();
-}
-
-function viewProblem(slug){
-  const i = S.problems.findIndex(p => p.slug === slug);
-  if(i < 0) return viewNotFound();
-  const p = S.problems[i], c = pick(p), u = T().problems;
-  const prev = S.problems[i-1], next = S.problems[i+1];
-  const disc = (label, html) => '<details class="disc"><summary><i data-lucide="chevron-right"></i>' + label +
-    '</summary><div class="disc__in prose">' + md(html) + '</div></details>';
-  return '<div class="wrap view">' + crumbs([[T().crumbHome,'#/'],[T().nav.problems,'#/problemes'],[p.id]]) +
-    '<header class="pagehead"><div class="row__meta"><span class="prob__id">'+p.id+'</span>' + levelDots(p.level) +
-      '<span class="tag">'+u.written+' '+fmtDate(p.date)+'</span></div>' +
-      '<h1>'+inline(c.title)+'</h1><p class="lead">'+inline(c.blurb)+'</p>' +
-      '<div class="chips">' + p.tags.map(t => '<span class="chip">'+tagLabel(t)+'</span>').join('') + '</div></header>' +
-    '<div class="detail">' + (isPending(p,'statement') ? notice() : '') +
-      '<article class="prose">' + md(c.statement) + '</article>' +
-      '<div>' + disc(u.hint, c.hint) + disc(u.solution, c.solution) + '</div>' +
-      '<div><a class="btn btn--a" href="#/problemes">← '+u.all+'</a></div></div>' +
-    pager(prev && [u.prev, pick(prev).title, '#/problemes/'+prev.slug],
-          next && [u.next, pick(next).title, '#/problemes/'+next.slug]) + '</div>';
+    (papers.length ? '<div class="postlist">' + papers.map(r => { const c = pick(r);
+      return '<div class="paper"><div class="post__top"><h3>' + inline(c.title) + '</h3>' +
+        '<span class="paper__links">' + (r.links || []).map(l => '<a href="' + l[1] + '"' + ext(l[1]) + '>[' + l[0] + ']</a>').join(' ') +
+        ' <time>' + r.year + '</time></span></div>' +
+        (r.authors ? '<p class="paper__authors">' + r.authors + '</p>' : '') +
+        (r.venue ? '<p class="paper__venue">' + r.venue + '</p>' : '') + '</div>';
+    }).join('') + '</div>'
+    : '<p class="empty-note">' + u.empty + '</p>') +
+  '</div>';
 }
 
 function viewContact(){
@@ -661,15 +597,15 @@ function viewNotFound(){
     '<div class="btnrow notfound__actions">' +
       '<a class="btn btn--a" href="#/">'+T().nav.home+'</a>' +
       '<a class="btn" href="#/projets">'+T().nav.projects+'</a>' +
-      '<a class="btn" href="#/articles">'+T().nav.articles+'</a>' +
-      '<a class="btn" href="#/problemes">'+T().nav.problems+'</a></div></div>';
+      '<a class="btn" href="#/blog">'+T().nav.blog+'</a>' +
+      '<a class="btn" href="#/recherche">'+T().nav.research+'</a></div></div>';
 }
 
 /* =========================================================
    6. Chrome : nav, switch de langue, pied de page
    ========================================================= */
 const NAVITEMS = [
-  ['projects','#/projets'],['articles','#/articles'],['problems','#/problemes']
+  ['blog','#/blog'],['research','#/recherche'],['projects','#/projets']
 ];
 function currentTheme(){ return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
 function applyTheme(t){
@@ -734,14 +670,18 @@ function highlightCode(){
 let firstRender = true;
 function route(keepScroll){
   TIKZ = [];
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const raw = location.hash.replace(/^#\/?/, '').split('?');
+  const parts = raw[0].split('/').filter(Boolean).map(decodeURIComponent);
+  const query = new URLSearchParams(raw[1] || '');
   const sec = parts[0] || 'home';
   let html, key = sec === 'home' ? 'home' : null;
 
   if(sec === 'home'){ html = viewHome(); }
-  else if(sec === 'projets'){ html = parts[1] ? viewProject(parts[1]) : viewProjects(); key = 'projects'; }
-  else if(sec === 'articles'){ html = parts[2] ? viewArticle(parts[1], parts[2]) : (parts[1] ? viewCategory(parts[1]) : viewArticles()); key = 'articles'; }
-  else if(sec === 'problemes'){ html = parts[1] ? viewProblem(parts[1]) : viewProblems(); key = 'problems'; }
+  else if(sec === 'projets'){ html = parts[1] ? viewProject(parts[1]) : viewProjects(query.get('c')); key = 'projects'; }
+  else if(sec === 'blog'){ html = parts[1] ? viewPost(parts[1]) : viewBlog(); key = 'blog'; }
+  else if(sec === 'recherche'){ html = viewResearch(); key = 'research'; }
+  /* Anciennes adresses #/articles/<cat>/<slug> : redirigées vers le blog. */
+  else if(sec === 'articles'){ location.replace('#/blog' + (parts[2] ? '/' + parts[2] : '')); return; }
   else if(sec === 'contact'){ html = viewContact(); key = 'contact'; }
   else { html = viewNotFound(); }
 
@@ -755,7 +695,7 @@ function route(keepScroll){
   document.querySelectorAll('#nav a').forEach(a =>
     a.dataset.k === key ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
 
-  icons(); mountTikz(); bindProblems(); bindContact(); highlightCode();
+  icons(); mountTikz(); bindToc(); bindContact(); highlightCode();
   if(!firstRender && !keepScroll) window.scrollTo(0,0);
   firstRender = false;
 }

@@ -38,11 +38,11 @@ profile:{
   bio:{
     fr:[
      'Bienvenue sur ma page personnelle.<br>Étudiant en école d’ingénieur, je suis particulièrement passionné de mathématiques, d’informatique et de finance. Mes centres d’intérêt scientifiques sont plus précisément l’algèbre et l’arithmétique, l’algorithmique et le trading à haute fréquence. De manière tout à fait personnelle, je m’intéresse à la psychologie, aux actualités technologiques et, peut-être par nostalgie, je suis également fasciné par l’histoire des dinosaures.',
-     'Ce site rassemble trois choses : les [projets](#/projets) que je construis, des [articles](#/articles) où j’essaye de rendre clairs des sujets peu traités mais tout à fait passionnants, ainsi qu’une collection de [problèmes](#/problemes) sur lesquels j’ai aimé me casser la tête.',
+     'Ce site rassemble les [projets](#/projets) que je construis, mes travaux de [recherche](#/recherche), et un [blog](#/blog) où j’essaye de rendre clairs des sujets peu traités mais tout à fait passionnants.',
      'Vous trouverez mon parcours et mon contact sur ce site. Je suis joignable à tout moment.'],
     en:[
      'Welcome to my personal page.<br>I study at École Polytechnique and enjoy mathematics, computer science and finance. I’m especially interested in algebra, number theory, algorithms and high-frequency trading. Outside my studies, I read about psychology, technology and dinosaurs.',
-     'Here you’ll find the [projects](#/projets) I build, [articles](#/articles) about topics I find interesting, and [problems](#/problemes) I enjoyed solving.',
+     'Here you’ll find the [projects](#/projets) I build, my [research](#/recherche), and a [blog](#/blog) about topics I find interesting.',
      'You can also find my background and contact details here. Feel free to get in touch.']},
   formation:[
     {y:'2025—2029',
@@ -113,10 +113,12 @@ cats:[
 
 /* =========================================================
    4. PROJETS
+   cat  : catégorie affichée « #cat » et filtrable sur la page Projets.
+   tags : technologies (pastilles colorées).
    ========================================================= */
 projects:[
 
-{slug:'stat-arb-eng',thumb:'images/pair_trading.png',year:'2026',tags:['Quant', 'Machine-Learning','Python'],
+{slug:'stat-arb-eng',cat:'quant-finance',thumb:'images/pair_trading.png',year:'2026',tags:['Quant', 'Machine-Learning','Python'],
  fr:{title:String.raw`Moteur d'arbitrage statistique & Pair Trading`,role:'Projet personnel',status:'Terminé',
   blurb:String.raw`Comment tester de manière honnête (sans tricher) si une stratégie d'investissement aurait fait gagner de l'argent ? Application au *Pair Trading*.`,
   lead:String.raw`Comment tester de manière honnête (sans tricher) si une stratégie d'investissement aurait fait gagner de l'argent ? <br><br>
@@ -926,7 +928,7 @@ The Sharpe ratio is still below $1$. In this simple version of pairs trading, US
 },
 
 // Projet 2
-{slug:'stochastic-vectorisation',thumb:'images/vect-1bis.png',year:'2026',tags:['Genetic-Algorithm','Python'],
+{slug:'stochastic-vectorisation',cat:'image-compression',thumb:'images/vect-1bis.png',year:'2026',tags:['Genetic-Algorithm','Python'],
   fr:{title:String.raw`Comment faire un TIPE en moins de 5 Mo ?`,role:'Projet TIPE',status:'Terminé',
   blurb:String.raw`Comment faire tenir une présentation avec plein de photos en 5 Mo ? Exploration d'une approche stochastique de vectorisation d'images.`,
   lead:String.raw`Nous sommes tenus de rendre un TIPE (projet de fin de prépa) de moins de 5 Mo. Comment compresser un TIPE contenant plein d'images pour le faire passer sous la barre des 5 Mo ? <br><br>
@@ -1478,7 +1480,8 @@ The final file is **69.7 times smaller** than the original PNG and **7.5 times s
 ],
 
 /* =========================================================
-   5. ARTICLES 
+   5. BLOG (articles) — cat : une des catégories de « cats »,
+   affichée « #cat » sur la page Blog.
    ========================================================= */
 articles:[
 
@@ -2191,7 +2194,9 @@ which means that by computing the payoffs $C_u, C_d$ as well as $q$ we can work 
 ],
 
 /* =========================================================
-   6. PROBLÈMES
+   6. PROBLÈMES — section retirée du site public.
+   Les données restent ici (l'atelier editor.js les attend),
+   mais app.js ne les affiche plus.
    ========================================================= */
 problems:[
 {id:'P-003',slug:'contour-sinc',date:'2026-09-08',level:2,tags:['math','analysis'],
