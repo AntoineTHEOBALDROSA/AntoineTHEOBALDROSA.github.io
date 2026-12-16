@@ -38,11 +38,11 @@ profile:{
   bio:{
     fr:[
      'Bonjour, je suis étudiant à l’École Polytechnique, passionné par le machine learning, la vision par ordinateur et les mathématiques. Si vous souhaitez collaborer sur un projet, n’hésitez pas à [me contacter](mailto:antoine.theobald-rosa@polytechnique.edu).',
-     'J’ai participé à ICAIC (Olympiades Internationales d’IA) et à plusieurs hackathons. Je gère aussi l’infrastructure web de plusieurs services de mon école.',
+     'J’ai participé à ICAIC 2026 (Olympiades Internationales d’IA) et à plusieurs hackathons. Je gère aussi l’infrastructure web de plusieurs services de mon école.',
      'Ce site rassemble les [projets](#/projets) que je construis, mes travaux de [recherche](#/recherche), et un [blog](#/blog) où j’écris sur des sujets qui m’intéressent.'],
     en:[
      'Hello, I’m a student at École Polytechnique, passionate about deep learning, computer vision and mathematics. If you want to collaborate on a project, feel free to [reach me](mailto:antoine.theobald-rosa@polytechnique.edu).',
-     'I took part in ICAIC (International AI Olympiad) and several hackathons. I also manage the web infrastructure of several services at my school.',
+     'I took part in ICAIC 2026 (International AI Olympiad) and several hackathons. I also manage the web infrastructure of several services at my school.',
      'This site gathers the [projects](#/projets) I build, my [research](#/recherche), and a [blog](#/blog) where I write about topics I find interesting.']},
   formation:[
     {y:'2025—2029',
@@ -82,6 +82,8 @@ profile:{
   ],
   /* Jalons affichés dans « actualités » sur l'accueil (date AAAA, AAAA-MM ou AAAA-MM-JJ). */
   news:[
+    {date:'2026-12-09', text:{fr:'Participation à ICAIC 2026 : 2e sur 33 universités au Sponsor Challenge',
+                              en:'Competed at ICAIC 2026: ranked 2nd out of 33 universities in the Sponsor Challenge'}},
     {date:'2025', text:{fr:'Admis 18e au concours de l’École Polytechnique',
                         en:'Ranked 18th in the École Polytechnique entrance exam'}}
   ],
