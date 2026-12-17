@@ -82,6 +82,8 @@ profile:{
   ],
   /* Jalons affichés dans « actualités » sur l'accueil (date AAAA, AAAA-MM ou AAAA-MM-JJ). */
   news:[
+    {date:'2026-12-18', text:{fr:'Premier article de recherche : [String Art is NP-Complete](#/recherche)',
+                              en:'First research paper: [String Art is NP-Complete](#/recherche)'}},
     {date:'2026-12-09', text:{fr:'Participation à ICAIC 2026 : 2e sur 33 universités au Sponsor Challenge',
                               en:'Competed at ICAIC 2026: ranked 2nd out of 33 universities in the Sponsor Challenge'}},
     {date:'2025', text:{fr:'Admis 18e au concours de l’École Polytechnique',
@@ -2210,6 +2212,17 @@ which means that by computing the payoffs $C_u, C_d$ as well as $q$ we can work 
 </p>
 `}
  }, 
+],
+
+/* =========================================================
+   5 bis. RECHERCHE — publications et prépublications,
+   affichées sur la page Recherche dans l'ordre du tableau.
+   ========================================================= */
+research:[
+{year:'2026', authors:'Antoine THEOBALD--ROSA', venue:'Preprint',
+ links:[['PDF','pdf/String_Art_is_NP-Complete.pdf']],
+ fr:{title:'String Art is NP-Complete'},
+ en:{title:'String Art is NP-Complete'}},
 ],
 
 /* =========================================================
